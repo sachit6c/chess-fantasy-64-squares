@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Supabase credentials — anon key is publishable (RLS controls access)
+# chess-config.js is intentionally tracked so Vercel can serve it
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+
+# Test outputs
+coverage/
+test-results/
+
+# Editor
+.vscode/settings.json
+.idea/
+
+# Logs
+*.log

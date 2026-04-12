@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>64Squares — Chess Fantasy League</title>
+  <meta name="description" content="64Squares: Draft your chess team, track every tournament, and compete across the world's elite chess events.">
+  <meta name="theme-color" content="#B5894A">
+  <meta property="og:title" content="64Squares — Chess Fantasy League">
+  <meta property="og:description" content="Draft elite grandmasters, track tournaments live, compete with friends.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='630' viewBox='0 0 1200 630'%3E%3Crect width='1200' height='630' fill='%230D1117'/%3E%3Crect width='1200' height='3' y='0' fill='%23B5894A'/%3E%3Ccircle cx='600' cy='280' r='220' fill='%23B5894A' opacity='0.06'/%3E%3Crect x='472' y='220' width='56' height='56' rx='12' fill='%23B5894A'/%3E%3Ctext x='500' y='260' font-family='Arial Black,Arial' font-weight='900' font-size='26' fill='%230D1117' text-anchor='middle'%3E%E2%99%9F%3C/text%3E%3Ctext x='600' y='340' font-family='Arial,sans-serif' font-weight='800' font-size='52' fill='%23E6EDF3' text-anchor='middle'%3E64Squares%3C/text%3E%3Ctext x='600' y='390' font-family='Arial,sans-serif' font-weight='400' font-size='22' fill='%238B949E' text-anchor='middle'%3EDraft. Track. Compete. Elite Chess Fantasy League.%3C/text%3E%3C/svg%3E">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23B5894A'/><text x='16' y='22' font-family='serif' font-size='18' fill='%230D1117' text-anchor='middle'>♟</text></svg>" type="image/svg+xml">
+
+  <!-- Inter font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,600;0,700;0,800;1,600&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Prevent FOUC -->
+  <style>html{background:#0D1117;color-scheme:dark light}</style>
+
+  <!-- Theme: set data-theme synchronously before any CSS renders to prevent flash -->
+  <script>
+    (function(){var t=localStorage.getItem('chess_fl_theme');document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})();
+  </script>
+
+  <!-- cm-chessboard CSS (PGN viewer board styling) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cm-chessboard@9/assets/cm-chessboard.css">
+
+  <!-- App CSS -->
+  <link rel="stylesheet" href="styles/reset.css">
+  <link rel="stylesheet" href="styles/variables.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/header.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/tournaments.css">
+  <link rel="stylesheet" href="styles/tournament-detail.css">
+  <link rel="stylesheet" href="styles/players.css">
+  <link rel="stylesheet" href="styles/player-profile.css">
+  <link rel="stylesheet" href="styles/game-viewer.css">
+  <link rel="stylesheet" href="styles/draft.css">
+  <link rel="stylesheet" href="styles/team-comparison.css">
+</head>
+<body>
+  <main id="app" role="main">
+    <div class="loading-spinner">
+      <div class="spinner"></div>
+      <p>Setting up the board…</p>
+    </div>
+  </main>
+
+  <!-- Application JS (loaded as module) -->
+  <script type="module" src="app.js?v=1.0"></script>
+
+  <!-- Chart.js for data visualization -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</body>
+</html>

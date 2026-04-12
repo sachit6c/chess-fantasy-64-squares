@@ -1,0 +1,50 @@
+name: Sync FIDE Ratings
+
+on:
+  # First day of every month at 06:00 UTC
+  # FIDE publishes the new list on the first Monday; this catches it within a few days.
+  schedule:
+    - cron: '0 6 1 * *'
+  # Allow manual trigger from the Actions tab
+  workflow_dispatch:
+    inputs:
+      threshold:
+        description: 'Minimum classical rating (default: 2700)'
+        required: false
+        default: '2700'
+      include_inactive:
+        description: 'Include inactive players?'
+        required: false
+        default: 'false'
+        type: choice
+        options: ['false', 'true']
+
+jobs:
+  sync:
+    name: Download FIDE list & upsert to Supabase
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install requests supabase python-dotenv
+
+      - name: Run seed script
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          ARGS="--threshold ${{ inputs.threshold || '2700' }}"
+          if [ "${{ inputs.include_inactive }}" = "true" ]; then
+            ARGS="$ARGS --include-inactive"
+          fi
+          python scripts/seed_top2700.py $ARGS

@@ -1,0 +1,182 @@
+/* styles/players.css */
+/* 2700chess-style live rating list */
+
+/* ── Controls row ────────────────────────────────────────────────────────── */
+.players-list-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-lg);
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+}
+
+.rt-show-all-label {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.rt-show-all-checkbox {
+  accent-color: var(--color-primary);
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+}
+
+/* ── Table wrapper ───────────────────────────────────────────────────────── */
+.rating-table-wrap {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+/* ── Table base ──────────────────────────────────────────────────────────── */
+.rating-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+}
+
+.rating-table thead tr {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.rating-table th {
+  padding: 0.625rem 1rem;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-align: left;
+  white-space: nowrap;
+  background: var(--color-bg-elevated);
+}
+
+.rating-table th.rt-rating { text-align: right; }
+.rating-table th.rt-rank   { text-align: center; }
+
+/* ── Rows ────────────────────────────────────────────────────────────────── */
+.rt-player-row {
+  border-bottom: 1px solid var(--color-border-subtle);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.rt-player-row:last-child { border-bottom: none; }
+
+.rt-player-row:hover {
+  background: var(--color-bg-elevated);
+}
+
+.rt-player-row td {
+  padding: 0.625rem 1rem;
+  vertical-align: middle;
+}
+
+/* ── Rank ────────────────────────────────────────────────────────────────── */
+.rt-rank {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  width: 2.5rem;
+  min-width: 2.5rem;
+  text-align: center !important;
+}
+
+/* ── Name cell ───────────────────────────────────────────────────────────── */
+.rt-name-col { min-width: 160px; }
+
+.rt-name-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.rt-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid var(--color-border);
+}
+
+.rt-player-name {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Title badges ────────────────────────────────────────────────────────── */
+.rt-title-badge {
+  font-size: 0.6rem;
+  font-weight: var(--font-weight-bold);
+  padding: 1px 4px;
+  border-radius: 3px;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+
+.rt-title-gm  { background: rgba(181,137,74,0.18); color: #B5894A; }
+.rt-title-im  { background: rgba(56,139,253,0.15);  color: #388BFD; }
+.rt-title-fm  { background: rgba(63,185,80,0.13);   color: #3FB950; }
+.rt-title-wgm { background: rgba(248,81,73,0.12);   color: #F85149; }
+.rt-title-wim { background: rgba(248,81,73,0.10);   color: #F85149; }
+
+/* ── Country / flag ──────────────────────────────────────────────────────── */
+.rt-country {
+  font-size: 1.1rem;
+  width: 2.5rem;
+  text-align: center;
+}
+
+/* ── Rating cells ────────────────────────────────────────────────────────── */
+.rt-rating {
+  text-align: right;
+  width: 6rem;
+  min-width: 5rem;
+}
+
+.rt-rating-value {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  letter-spacing: -0.02em;
+}
+
+.rt-classical .rt-rating-value { color: var(--color-primary); }
+
+.rt-no-rating {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+/* ── Footer ──────────────────────────────────────────────────────────────── */
+.rt-footer {
+  padding: 0.5rem 1rem;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  border-top: 1px solid var(--color-border-subtle);
+  background: var(--color-bg-elevated);
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .rt-rapid,
+  .rt-blitz { display: none; }
+
+  .players-list-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

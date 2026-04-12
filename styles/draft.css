@@ -1,0 +1,369 @@
+/* styles/draft.css */
+/* Fantasy draft view */
+
+.draft-page {}
+
+/* ── Draft layout: two-column ────────────────────────────────────────────── */
+.draft-layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: var(--spacing-xl);
+  align-items: start;
+}
+
+/* ── Draft header / status ───────────────────────────────────────────────── */
+.draft-status-bar {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+/* Draft complete state — gold glow on the status bar */
+.draft-status-bar.is-complete {
+  border-color: var(--color-primary);
+  background: var(--color-primary-subtle);
+  box-shadow: 0 0 0 1px var(--color-primary), 0 4px 24px rgba(181, 137, 74, 0.15);
+}
+
+/* Crown animation for draft complete */
+@keyframes crown-drop {
+  0%   { transform: translateY(-12px) scale(0.7); opacity: 0; }
+  60%  { transform: translateY(3px) scale(1.05); opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.draft-turn-indicator > span:first-child {
+  display: inline-block;
+  animation: crown-drop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.draft-turn-indicator {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+}
+
+.draft-turn-indicator span {
+  color: var(--color-primary);
+}
+
+.draft-pick-counter {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+/* Snake draft visual — board squares */
+.draft-snake-visual {
+  display: flex;
+  gap: 3px;
+  flex-wrap: wrap;
+  margin-top: var(--spacing-sm);
+}
+
+.draft-snake-pick {
+  width: 26px;
+  height: 26px;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  border: none;
+  /* alternating board squares done via nth-child in JS, default is board-light */
+  background: var(--color-board-light);
+  color: #4A3A28;
+}
+
+.draft-snake-pick.board-dark {
+  background: var(--color-board-dark);
+  color: var(--color-board-light);
+}
+
+.draft-snake-pick.player1 {
+  background: var(--color-primary);
+  color: var(--color-text-on-primary);
+}
+
+.draft-snake-pick.player2 {
+  background: var(--color-info);
+  color: #FFFFFF;
+}
+
+.draft-snake-pick.future {
+  background: var(--color-bg-elevated);
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+}
+
+.draft-snake-pick.done {
+  opacity: 0.55;
+}
+
+.draft-snake-pick.current {
+  box-shadow: 0 0 0 2px var(--color-primary);
+}
+
+/* ── Player pool (left column) ───────────────────────────────────────────── */
+.draft-pool-section {}
+
+.draft-pool-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-md);
+}
+
+.draft-pool-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+.draft-player-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.draft-player-row:hover:not(.drafted) {
+  border-color: var(--color-primary);
+  background: var(--color-primary-subtle);
+}
+
+.draft-player-row.drafted {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.draft-player-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.draft-player-name {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.draft-player-meta {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  display: flex;
+  gap: var(--spacing-sm);
+  align-items: center;
+  margin-top: 2px;
+}
+
+.draft-player-rating {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.draft-pick-btn {
+  flex-shrink: 0;
+  padding: 0.25rem 0.625rem;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* ── Rosters (right panel) ───────────────────────────────────────────────── */
+.draft-rosters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.roster-card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.roster-card.is-turn {
+  border-color: var(--color-primary);
+}
+
+.roster-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg-elevated);
+}
+
+.roster-player-name {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  margin-bottom: 0;
+}
+
+.roster-pick-count {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.roster-list {
+  padding: var(--spacing-sm);
+}
+
+.roster-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: 0.5rem var(--spacing-sm);
+  border-radius: var(--radius-sm);
+}
+
+.roster-item-name {
+  flex: 1;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+}
+
+.roster-empty-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  padding: 0.625rem var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  position: relative;
+  overflow: hidden;
+  min-height: 44px;
+}
+
+/* Alternate light/dark board colours on odd/even empty slots */
+.roster-empty-slot:nth-child(odd) {
+  background: rgba(240, 217, 181, 0.12);
+  border: 1px dashed rgba(240, 217, 181, 0.25);
+}
+
+.roster-empty-slot:nth-child(even) {
+  background: rgba(181, 136, 99, 0.08);
+  border: 1px dashed rgba(181, 136, 99, 0.2);
+}
+
+.roster-empty-slot .slot-ghost-piece {
+  font-size: 1.1rem;
+  opacity: 0.18;
+  position: absolute;
+  right: 0.5rem;
+  pointer-events: none;
+}
+
+/* ── Draft setup form ────────────────────────────────────────────────────── */
+.draft-setup-page {
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.draft-setup-card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-xl);
+}
+
+.draft-setup-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.form-label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-secondary);
+}
+
+.form-input {
+  padding: 0.625rem var(--spacing-md);
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-base);
+  transition: border-color var(--transition-fast);
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.form-select {
+  padding: 0.625rem var(--spacing-md);
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-base);
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238B949E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  padding-right: 2.5rem;
+}
+
+.form-select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .draft-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .draft-rosters {
+    flex-direction: row;
+  }
+
+  .roster-card {
+    flex: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .draft-rosters {
+    flex-direction: column;
+  }
+}

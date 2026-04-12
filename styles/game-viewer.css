@@ -1,0 +1,214 @@
+/* styles/game-viewer.css */
+/* PGN game viewer with cm-chessboard */
+
+.game-viewer-page {}
+
+.game-viewer-layout {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--spacing-xl);
+  align-items: start;
+}
+
+/* ── Board section ───────────────────────────────────────────────────────── */
+.game-board-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  min-width: 0;
+}
+
+.game-board-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+}
+
+/* cm-chessboard overrides to fit our theme */
+.cm-chessboard {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.game-board-player {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.game-board-player.active {
+  border-color: var(--color-primary);
+  background: var(--color-primary-subtle);
+}
+
+.game-board-player-name {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-sm);
+  flex: 1;
+}
+
+.game-board-player-rating {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.game-board-player-clock {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-secondary);
+  background: var(--color-bg-elevated);
+  padding: 0.125rem 0.4rem;
+  border-radius: var(--radius-sm);
+}
+
+/* ── Move controls ───────────────────────────────────────────────────────── */
+.game-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+}
+
+.game-control-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  transition: all var(--transition-fast);
+}
+
+.game-control-btn:hover {
+  color: var(--color-text-primary);
+  border-color: var(--color-border-strong);
+}
+
+.game-control-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* ── Move list / PGN ─────────────────────────────────────────────────────── */
+.game-info-section {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.game-info-header {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+}
+
+.game-info-result {
+  font-size: var(--font-size-xxl);
+  font-weight: var(--font-weight-extrabold);
+  color: var(--color-text-primary);
+  text-align: center;
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+.game-info-result.white-wins { color: var(--color-text-primary); }
+.game-info-result.black-wins { color: var(--color-text-secondary); }
+.game-info-result.draw       { color: var(--color-draw); }
+
+.game-meta-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+  margin-top: var(--spacing-sm);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.game-meta-tag {
+  background: var(--color-bg-elevated);
+  padding: 0.1rem 0.4rem;
+  border-radius: var(--radius-sm);
+}
+
+/* ── Move list ───────────────────────────────────────────────────────────── */
+.move-list-card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  flex: 1;
+}
+
+.move-list-title {
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+  margin-bottom: 0;
+}
+
+.move-list {
+  padding: var(--spacing-md);
+  max-height: 360px;
+  overflow-y: auto;
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+  line-height: 1.8;
+}
+
+.move-pair {
+  display: inline;
+}
+
+.move-number {
+  color: var(--color-text-muted);
+  margin-right: 0.25rem;
+  user-select: none;
+}
+
+.move-san {
+  display: inline-block;
+  padding: 0.1rem 0.25rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.move-san:hover {
+  background: var(--color-bg-elevated);
+}
+
+.move-san.active {
+  background: var(--color-primary);
+  color: var(--color-text-on-primary);
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .game-viewer-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .game-board-wrap {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .move-list {
+    max-height: 200px;
+  }
+}

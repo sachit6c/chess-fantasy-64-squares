@@ -1,0 +1,15 @@
+{
+  "name": "chess-fantasy-league",
+  "version": "1.0.0",
+  "description": "64Squares — Chess Fantasy League & Tournament Tracker",
+  "type": "module",
+  "scripts": {
+    "start": "npx serve .",
+    "test": "vitest",
+    "test:coverage": "vitest --coverage"
+  },
+  "devDependencies": {
+    "vitest": "^1.6.0",
+    "@vitest/coverage-v8": "^1.6.0"
+  }
+}
