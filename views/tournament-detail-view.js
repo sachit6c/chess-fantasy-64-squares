@@ -11,6 +11,7 @@ export class TournamentDetailView extends BaseView {
   constructor() {
     super();
     this._liveSync = null;
+    this._standingsGen = 0;
   }
 
   async render(container, { tournamentId }) {
@@ -458,10 +459,12 @@ export class TournamentDetailView extends BaseView {
   }
 
   _buildStandingsPanel(panel, tournament) {
+    const gen = ++this._standingsGen;
     const spinner = this.createLoadingSpinner();
     panel.appendChild(spinner);
 
     dataStore.getStandings(tournament.id).then(standings => {
+      if (gen !== this._standingsGen) return; // stale call — skip
       spinner.remove();
       if (standings.length === 0) {
         panel.appendChild(this.createEmptyState(
@@ -522,6 +525,7 @@ export class TournamentDetailView extends BaseView {
       wrap.appendChild(table);
       panel.appendChild(wrap);
     }).catch(err => {
+      if (gen !== this._standingsGen) return;
       spinner.remove();
       panel.appendChild(this.createErrorMessage(`Could not load standings: ${err.message}`));
     });
