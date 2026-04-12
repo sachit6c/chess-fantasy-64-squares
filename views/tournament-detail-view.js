@@ -44,6 +44,15 @@ export class TournamentDetailView extends BaseView {
       const hero = this._buildHero(tournament, players);
       container.appendChild(hero);
 
+      // Update the COMPLETED counter from actual game data (round status may be stale)
+      Promise.all(rounds.map(r => dataStore.getGames(r.id))).then(gamesByRound => {
+        const completedCount = gamesByRound.filter(games =>
+          games.length > 0 && games.every(g => g.result && g.result !== '*')
+        ).length;
+        const el = document.getElementById('completed-rounds-count');
+        if (el) el.textContent = completedCount;
+      });
+
       // Tabs: Standings | Games
       const tabsWrap = document.createElement('div');
       container.appendChild(tabsWrap);
@@ -100,7 +109,7 @@ export class TournamentDetailView extends BaseView {
           <div class="tournament-stat-label">Rounds</div>
         </div>
         <div class="tournament-stat">
-          <div class="tournament-stat-value">${tournament.current_round ?? 0}</div>
+          <div class="tournament-stat-value" id="completed-rounds-count">${tournament.current_round ?? 0}</div>
           <div class="tournament-stat-label">Completed</div>
         </div>
         ${tournament.year ? `<div class="tournament-stat">
@@ -236,10 +245,9 @@ export class TournamentDetailView extends BaseView {
     const spinner = this.createLoadingSpinner();
     panel.appendChild(spinner);
 
-    const completedRounds = rounds.filter(r => r.status !== 'upcoming');
-
-    // Fetch all completed round games in parallel
-    Promise.all(completedRounds.map(r => dataStore.getGames(r.id))).then(gamesByRound => {
+    // Fetch games for ALL rounds — round status in DB may be stale (RLS blocks updates),
+    // so we infer whether a round has been played from its game results instead.
+    Promise.all(rounds.map(r => dataStore.getGames(r.id))).then(gamesByRound => {
       spinner.remove();
 
       // Build per-player per-round W-L delta, then cumulative
@@ -250,15 +258,15 @@ export class TournamentDetailView extends BaseView {
       let runningDiff = new Map(players.map(p => [p.id, 0]));
 
       rounds.forEach((round, idx) => {
-        const completedIdx = completedRounds.findIndex(r => r.id === round.id);
+        const games = gamesByRound[idx];
+        const hasResults = games && games.some(g => g.result && g.result !== '*');
 
-        if (completedIdx === -1) {
-          // Upcoming round — append null
+        if (!hasResults) {
+          // No completed games in this round — append null
           for (const p of players) playerDiffs.get(p.id).push(null);
           return;
         }
 
-        const games = gamesByRound[completedIdx];
         for (const p of players) {
           let delta = 0;
           for (const g of games) {
@@ -380,7 +388,10 @@ export class TournamentDetailView extends BaseView {
     const spinner = this.createLoadingSpinner();
     panel.appendChild(spinner);
 
-    const buildFromRounds = (lichessRounds) => {
+    // Fetch games for all rounds to derive accurate status
+    const gamesPromise = Promise.all(rounds.map(r => dataStore.getGames(r.id)));
+
+    const buildFromRounds = (lichessRounds, allGamesByRound) => {
       spinner.remove();
 
       if (rounds.length === 0) {
@@ -429,11 +440,15 @@ export class TournamentDetailView extends BaseView {
         `;
         row.appendChild(left);
 
-        // Status badge
+        // Status badge — derive from game data since DB round status may be stale
+        const roundGames = allGamesByRound[idx];
+        const allFinished = roundGames && roundGames.length > 0 && roundGames.every(g => g.result && g.result !== '*');
+        const anyLive = roundGames && roundGames.some(g => g.result === '*') && roundGames.some(g => g.result && g.result !== '*');
+        const hasAnyGame = roundGames && roundGames.length > 0 && roundGames.some(g => g.result);
         let badge;
-        if (round.status === 'completed') {
+        if (allFinished) {
           badge = `<span style="font-size:var(--font-size-xs);color:var(--color-win)">&#10003; Completed</span>`;
-        } else if (round.status === 'live') {
+        } else if (anyLive || (hasAnyGame && roundGames.some(g => g.result === '*'))) {
           badge = `<span class="badge badge-live" style="font-size:0.65rem">Live</span>`;
         } else {
           badge = `<span style="font-size:var(--font-size-xs);color:var(--color-text-muted)">Upcoming</span>`;
@@ -450,11 +465,14 @@ export class TournamentDetailView extends BaseView {
 
     // Try to enrich with Lichess startsAt timestamps
     if (tournament.lichess_broadcast_id) {
-      getBroadcastTournament(tournament.lichess_broadcast_id)
-        .then(broadcast => buildFromRounds(broadcast.rounds ?? []))
-        .catch(() => buildFromRounds(null));
+      Promise.all([
+        getBroadcastTournament(tournament.lichess_broadcast_id).catch(() => null),
+        gamesPromise
+      ]).then(([broadcast, allGamesByRound]) =>
+        buildFromRounds(broadcast?.rounds ?? [], allGamesByRound)
+      );
     } else {
-      buildFromRounds(null);
+      gamesPromise.then(allGamesByRound => buildFromRounds(null, allGamesByRound));
     }
   }
 
